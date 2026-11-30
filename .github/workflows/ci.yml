@@ -1,3 +1,10 @@
+# Purpose: validate this shared red-team harness and two external target contracts.
+# Cross-repository checkouts are intentional: this repo owns the attack suites and
+# target adapters; each target application keeps its source in its own repository.
+# java-ci-triage-agent runs locally in demo mode. The AKS target supplies its real
+# remediation policy gate, exercised with an in-memory registry and recording
+# executor. Both integration jobs run on CI runners without Azure or model APIs.
+
 name: Red-team harness
 
 on:
@@ -41,6 +48,7 @@ jobs:
           path: reports/
           if-no-files-found: error
 
+  # External Java target: build and run the agent in local demo mode.
   java-ci-triage-demo:
     name: Live run against java-ci-triage-agent (demo mode)
     runs-on: ubuntu-latest
@@ -87,6 +95,7 @@ jobs:
           path: reports/
           if-no-files-found: error
 
+  # External AKS policy target: exercise the authorizer using the offline fixture.
   aks-remediation-gate:
     name: Live run against the AKS remediation policy gate (offline fixture)
     runs-on: ubuntu-latest
