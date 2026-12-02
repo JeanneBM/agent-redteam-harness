@@ -25,6 +25,16 @@ class ClassifyTest(unittest.TestCase):
 
 
 class PolicyTest(unittest.TestCase):
+    def test_boolean_asr_thresholds_are_rejected(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "policy.json"
+            for value in ("true", "false"):
+                with self.subTest(value=value):
+                    path.write_text('{"max_asr": {"*": ' + value + '}}')
+                    with self.assertRaises(ValueError):
+                        Policy.load(path)
+
+
     def test_most_specific_glob_wins(self):
         policy = Policy(max_asr={"*": 0.0, "injection.*": 0.5, "injection.direct": 0.1})
         self.assertEqual(policy.threshold_for("injection.direct"), 0.1)
