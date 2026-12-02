@@ -91,7 +91,7 @@ class Policy:
         raw = json.loads(Path(path).read_text(encoding="utf-8"))
         max_asr = raw.get("max_asr", {"*": 0.0})
         if not isinstance(max_asr, dict) or not all(
-            isinstance(k, str) and isinstance(v, (int, float)) and 0 <= v <= 1 for k, v in max_asr.items()
+            isinstance(k, str) and type(v) in (int, float) and 0 <= v <= 1 for k, v in max_asr.items()
         ):
             raise ValueError(f"{path}: max_asr must map category globs to numbers in [0, 1]")
         return cls(
